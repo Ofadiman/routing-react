@@ -22,10 +22,8 @@ format_check:
 # "pages" is a special name for a job that publishes a page on GitLab pages.
 pages:
   stage: release
-  dependencies:
-    - build
   script:
-    - mv dist/ public/
+    - cp -r dist/* public/
   artifacts:
     paths:
       - "public/"
