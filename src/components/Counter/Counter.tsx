@@ -4,8 +4,15 @@ export type CounterProps = {
   initialCount: number;
 };
 
+export const COUNTER_LABELS = {
+  INCREMENT: () => "Increment",
+  DECREMENT: () => "Decrement",
+  RESET: () => "Reset",
+  COUNT: (count: number) => `Count: ${count}`,
+} as const;
+
 export const Counter = (props: CounterProps) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(props.initialCount);
 
   const increment = () => {
     setCount((prev) => prev + 1);
@@ -21,11 +28,11 @@ export const Counter = (props: CounterProps) => {
 
   return (
     <div>
-      <span>{`Count: ${count}`}</span>
+      <span>{COUNTER_LABELS.COUNT(count)}</span>
       <div>
-        <button onClick={increment}>Increment</button>
-        <button onClick={decrement}>Decrement</button>
-        <button onClick={reset}>Reset</button>
+        <button onClick={increment}>{COUNTER_LABELS.INCREMENT()}</button>
+        <button onClick={decrement}>{COUNTER_LABELS.DECREMENT()}</button>
+        <button onClick={reset}>{COUNTER_LABELS.RESET()}</button>
       </div>
     </div>
   );
