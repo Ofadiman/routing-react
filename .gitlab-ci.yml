@@ -19,6 +19,13 @@ format_check:
     - npm install
     - npm run format:check
 
+test:
+  image: cypress/browsers:24.13.1@sha256:0c72792513dac043a13f5a2082c5d5346443255f8d98a0d6f0aa92fdca0583e6
+  stage: prerelease
+  script:
+    - npm install
+    - npm run test
+
 # "pages" is a special name for a job that publishes a page on GitLab pages.
 pages:
   stage: release
