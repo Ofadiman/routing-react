@@ -50,17 +50,3 @@ test:
   script:
     - npm clean-install --cache .npm --prefer-offline
     - npm run test
-
-# "pages" is a special name for a job that publishes a page on GitLab pages.
-pages:
-  extends:
-    - .cache-npm-modules
-  stage: release
-  script:
-    - cp -r dist/* public/
-  artifacts:
-    paths:
-      - "public/"
-  rules:
-    # Deploy changes only if the commit was created on the main branch.
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

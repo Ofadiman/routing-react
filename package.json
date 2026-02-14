@@ -4,25 +4,31 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "build": "tsc -b && vite build",
-    "dev": "vite",
+    "build": "react-router build",
+    "dev": "react-router dev",
     "format:check": "prettier . --check",
     "format:fix": "prettier . --write",
+    "start": "react-router-serve ./build/server/index.js",
     "test": "cypress run --component",
-    "preview": "vite preview"
+    "types:check": "react-router typegen && tsc"
   },
   "dependencies": {
-    "prettier": "^3.8.1",
+    "@react-router/node": "7.13.0",
+    "@react-router/serve": "7.13.0",
+    "isbot": "5.1.35",
+    "prettier": "3.8.1",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-router": "7.13.0"
   },
   "devDependencies": {
+    "@react-router/dev": "7.13.0",
     "@types/node": "24.10.13",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "5.1.4",
     "babel-plugin-react-compiler": "1.0.0",
-    "cypress": "^15.10.0",
+    "cypress": "15.10.0",
     "globals": "17.3.0",
     "typescript": "5.9.3",
     "vite": "7.3.1"
