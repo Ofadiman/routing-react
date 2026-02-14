@@ -6,8 +6,8 @@
   "scripts": {
     "build": "tsc -b && vite build",
     "dev": "vite",
-    "prettier:check": "prettier . --check",
-    "prettier:write": "prettier . --write",
+    "format:check": "prettier . --check",
+    "format:fix": "prettier . --write",
     "preview": "vite preview"
   },
   "dependencies": {
