@@ -1,35 +1,60 @@
 stages:
+  - prepare
   - prerelease
   - release
 
+.cache-npm-modules:
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+
+install:
+  extends:
+    - .cache-npm-modules
+  image: node:24.13.1-bookworm@sha256:00e9195ebd49985a6da8921f419978d85dfe354589755192dc090425ce4da2f7
+  stage: prepare
+  script:
+    - npm clean-install --cache .npm --prefer-offline
+
 build:
+  extends:
+    - .cache-npm-modules
   image: node:24.13.1-bookworm@sha256:00e9195ebd49985a6da8921f419978d85dfe354589755192dc090425ce4da2f7
   stage: prerelease
   script:
-    - npm clean-install
+    - npm clean-install --cache .npm --prefer-offline
     - npm run build
   artifacts:
     paths:
       - "dist/"
 
 format:
+  extends:
+    - .cache-npm-modules
   image: node:24.13.1-bookworm@sha256:00e9195ebd49985a6da8921f419978d85dfe354589755192dc090425ce4da2f7
   stage: prerelease
   allow_failure: true
   script:
-    - npm clean-install
+    - npm clean-install --cache .npm --prefer-offline
     - npm run format:check
 
 test:
+  extends:
+    - .cache-npm-modules
   image: cypress/browsers:24.13.1@sha256:0c72792513dac043a13f5a2082c5d5346443255f8d98a0d6f0aa92fdca0583e6
   stage: prerelease
   allow_failure: true
   script:
-    - npm clean-install
+    - npm clean-install --cache .npm --prefer-offline
     - npm run test
 
 # "pages" is a special name for a job that publishes a page on GitLab pages.
 pages:
+  extends:
+    - .cache-npm-modules
   stage: release
   script:
     - cp -r dist/* public/
