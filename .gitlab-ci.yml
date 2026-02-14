@@ -36,3 +36,6 @@ pages:
   artifacts:
     paths:
       - "public/"
+  rules:
+    # Deploy changes only if the commit was created on the main branch.
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
