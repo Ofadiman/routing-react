@@ -1,11 +1,29 @@
+stages:
+  - prerelease
+  - release
+
 build:
   image: node:24.13.1-bookworm
+  stage: prerelease
   script:
     - npm install
     - npm run build
+  artifacts:
+    paths:
+      - "dist/"
 
 format_check:
   image: node:24.13.1-bookworm
+  stage: prerelease
   script:
     - npm install
     - npm run format:check
+
+# "pages" is a special name for a job that publishes a page on GitLab pages.
+pages:
+  stage: release
+  script:
+    - mv dist/ public/
+  artifacts:
+    paths:
+      - "dist/"
