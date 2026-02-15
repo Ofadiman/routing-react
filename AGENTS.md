@@ -1,5 +1,12 @@
 # AGENTS.md
 
+## Post-Task Checks
+
+After finishing work, always run the following commands:
+
+1. `npm run prettier:fix` — to ensure the code is properly formatted.
+2. `npm run typescript:check` — to ensure the TypeScript typing is correct.
+
 ## TypeScript Types
 
 Always use the `type` keyword instead of `interface` when defining types.

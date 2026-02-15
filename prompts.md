@@ -11,3 +11,7 @@ I’d like to create an `AGENTS.md` file that instructs the AI agent on how to w
 ---
 
 I’d like to refactor the scripts: rename `format:check` to `prettier:check`, `format:fix` to `prettier:fix`, and `types:check` to `typescript:check`.
+
+---
+
+At the very beginning of `AGENTS.md`, I’d like to add a note that after finishing work the agent should run `npm run prettier:fix` to ensure the code is properly formatted and `npm run typescript:check` to ensure the TypeScript typing is correct.
