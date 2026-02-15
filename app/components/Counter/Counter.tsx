@@ -31,19 +31,19 @@ export const Counter = (props: CounterProps) => {
       <span>{COUNTER_LABELS.COUNT(count)}</span>
       <div className="flex gap-2">
         <button
-          className="px-4 py-2 rounded-md border border-gray-300 cursor-pointer bg-white active:bg-gray-200 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-1"
+          className="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 transition-colors duration-150 focus:ring-2 focus:ring-gray-400 focus:ring-offset-1 focus:outline-none active:bg-gray-200"
           onClick={increment}
         >
           {COUNTER_LABELS.INCREMENT()}
         </button>
         <button
-          className="px-4 py-2 rounded-md border border-gray-300 cursor-pointer bg-white active:bg-gray-200 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-1"
+          className="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 transition-colors duration-150 focus:ring-2 focus:ring-gray-400 focus:ring-offset-1 focus:outline-none active:bg-gray-200"
           onClick={decrement}
         >
           {COUNTER_LABELS.DECREMENT()}
         </button>
         <button
-          className="px-4 py-2 rounded-md border border-gray-300 cursor-pointer bg-white active:bg-gray-200 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-1"
+          className="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 transition-colors duration-150 focus:ring-2 focus:ring-gray-400 focus:ring-offset-1 focus:outline-none active:bg-gray-200"
           onClick={reset}
         >
           {COUNTER_LABELS.RESET()}
