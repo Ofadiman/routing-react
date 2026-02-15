@@ -31,3 +31,11 @@ I’d like to do a refactor in the application: on the home page, I want to rend
 ---
 
 You forgot to remove the `@src/routes/users.tsx` file, which is now no longer needed. Update the meta tags in `@src/routes/index.ts`. Add the missing `description` meta tag to `@src/routes/user-posts.tsx`.
+
+---
+
+I’m manually testing how the page behaves on a slow internet connection. If I set the network speed to 3G in Chrome DevTools, the page loads very slowly. The problem is that it currently doesn’t display any spinners to indicate to the user that something is happening in the background. What are the options for solving this problem in React Router?
+
+---
+
+I installed the `ky` library, which I want to use to create an HTTP client that I will use to communicate with the JSONPlaceholder API. The HTTP client should be located in `@src/api/jsonplaceholder.ts`.

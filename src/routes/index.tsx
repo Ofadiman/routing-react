@@ -1,4 +1,5 @@
 import { href, Link } from "react-router";
+import { getUsers } from "../api/jsonplaceholder";
 import type { Route } from "./+types/index";
 
 export function meta({}: Route.MetaArgs) {
@@ -11,27 +12,8 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-type User = {
-  id: number;
-  name: string;
-  username: string;
-  email: string;
-  phone: string;
-  website: string;
-  address: {
-    street: string;
-    suite: string;
-    city: string;
-    zipcode: string;
-  };
-  company: {
-    name: string;
-  };
-};
-
 export async function clientLoader(_clientLoaderArgs: Route.ClientLoaderArgs) {
-  const res = await fetch("https://jsonplaceholder.typicode.com/users");
-  const users: User[] = await res.json();
+  const users = await getUsers();
   return { users };
 }
 

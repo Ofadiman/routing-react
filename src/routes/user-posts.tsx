@@ -1,3 +1,4 @@
+import { getPostsByUser, getUser } from "../api/jsonplaceholder";
 import type { Route } from "./+types/user-posts";
 
 export function meta({ data }: Route.MetaArgs) {
@@ -10,26 +11,11 @@ export function meta({ data }: Route.MetaArgs) {
   ];
 }
 
-type Post = {
-  userId: number;
-  id: number;
-  title: string;
-  body: string;
-};
-
-type User = {
-  id: number;
-  name: string;
-};
-
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
-  const [postsRes, userRes] = await Promise.all([
-    fetch(`https://jsonplaceholder.typicode.com/posts?userId=${params.userId}`),
-    fetch(`https://jsonplaceholder.typicode.com/users/${params.userId}`),
+  const [posts, user] = await Promise.all([
+    getPostsByUser(params.userId),
+    getUser(params.userId),
   ]);
-
-  const posts: Post[] = await postsRes.json();
-  const user: User = await userRes.json();
 
   return { posts, user };
 }
