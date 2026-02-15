@@ -1,3 +1,4 @@
+import { href, Link } from "react-router";
 import type { Route } from "./+types/users";
 
 export function meta({}: Route.MetaArgs) {
@@ -42,9 +43,10 @@ export default function Users({ loaderData }: Route.ComponentProps) {
       <h1 className="text-2xl font-bold">Users</h1>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {users.map((user) => (
-          <div
+          <Link
             key={user.id}
-            className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm"
+            to={href("/users/:userId/posts", { userId: String(user.id) })}
+            className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-colors hover:bg-gray-50"
           >
             <h2 className="text-lg font-semibold">{user.name}</h2>
             <p className="text-sm text-gray-500">@{user.username}</p>
@@ -58,7 +60,7 @@ export default function Users({ loaderData }: Route.ComponentProps) {
               </p>
               <p className="italic">{user.company.name}</p>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
