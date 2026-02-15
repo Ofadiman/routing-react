@@ -29,3 +29,27 @@ Never use HTML escape characters (e.g., `&apos;`, `&quot;`, `&amp;`) in JSX. Use
 // Incorrect
 <h1>{userName}&apos;s Posts</h1>
 ```
+
+## API Data
+
+Do not simplify or reduce data returned from API responses. Always return the entire object from the loader rather than extracting individual fields, since the full data may be needed later.
+
+```typescript
+// Correct
+export async function clientLoader({ params }: Route.ClientLoaderArgs) {
+  const res = await fetch(
+    `https://jsonplaceholder.typicode.com/users/${params.userId}`,
+  );
+  const user: User = await res.json();
+  return { user };
+}
+
+// Incorrect — do not extract individual fields
+export async function clientLoader({ params }: Route.ClientLoaderArgs) {
+  const res = await fetch(
+    `https://jsonplaceholder.typicode.com/users/${params.userId}`,
+  );
+  const user: User = await res.json();
+  return { userName: user.name };
+}
+```
