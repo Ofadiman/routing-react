@@ -1,7 +1,13 @@
 import type { Route } from "./+types/user-posts";
 
 export function meta({ data }: Route.MetaArgs) {
-  return [{ title: `${data.user.name}'s Posts` }];
+  return [
+    { title: `${data.user.name}'s Posts` },
+    {
+      name: "description",
+      content: `A list of posts by ${data.user.name}.`,
+    },
+  ];
 }
 
 type Post = {
