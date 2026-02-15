@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+a.active {
+  font-weight: bold;
+}
+
+a.pending {
+  @apply text-blue-500;
+}
