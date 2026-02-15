@@ -39,7 +39,7 @@ format:
   allow_failure: true
   script:
     - npm clean-install --cache .npm --prefer-offline
-    - npm run format:check
+    - npm run prettier:check
 
 types:
   extends:
@@ -49,7 +49,7 @@ types:
   allow_failure: true
   script:
     - npm clean-install --cache .npm --prefer-offline
-    - npm run types:check
+    - npm run typescript:check
 
 test:
   extends:

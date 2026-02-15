@@ -7,3 +7,7 @@ The JSON placeholder API allows you to retrieve a list of posts and filter posts
 ---
 
 I’d like to create an `AGENTS.md` file that instructs the AI agent on how to write code in this project. In this file, I want to specify that the agent should always use the `type` keyword rather than `interface` when defining types in the application. I also want to include a rule that the agent must never use escape characters (e.g., `&apos;`) in JSX and should instead use tagged template literals to represent special characters.
+
+---
+
+I’d like to refactor the scripts: rename `format:check` to `prettier:check`, `format:fix` to `prettier:fix`, and `types:check` to `typescript:check`.

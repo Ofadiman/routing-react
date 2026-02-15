@@ -6,11 +6,11 @@
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
-    "format:check": "prettier . --check",
-    "format:fix": "prettier . --write",
+    "prettier:check": "prettier . --check",
+    "prettier:fix": "prettier . --write",
     "start": "react-router-serve ./build/server/index.js",
     "test": "cypress run --component",
-    "types:check": "react-router typegen && tsc"
+    "typescript:check": "react-router typegen && tsc"
   },
   "dependencies": {
     "@react-router/node": "7.13.0",
