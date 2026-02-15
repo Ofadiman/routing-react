@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { href, Link } from "react-router";
 import { getUsers } from "../api/jsonplaceholder";
 import type { Route } from "./+types/index";
@@ -12,13 +13,18 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export async function clientLoader(_clientLoaderArgs: Route.ClientLoaderArgs) {
-  const users = await getUsers();
-  return { users };
-}
+export default function Home() {
+  const {
+    data: users,
+    isPending,
+    error,
+  } = useQuery({
+    queryKey: ["users"],
+    queryFn: getUsers,
+  });
 
-export default function Home({ loaderData }: Route.ComponentProps) {
-  const { users } = loaderData;
+  if (isPending) return <p>Loading...</p>;
+  if (error) return <p>Error loading users.</p>;
 
   return (
     <div className="flex flex-col gap-4">

@@ -1,27 +1,32 @@
+import { useQuery } from "@tanstack/react-query";
 import { getPostsByUser, getUser } from "../api/jsonplaceholder";
 import type { Route } from "./+types/user-posts";
 
-export function meta({ data }: Route.MetaArgs) {
-  return [
-    { title: `${data.user.name}'s Posts` },
-    {
-      name: "description",
-      content: `A list of posts by ${data.user.name}.`,
-    },
-  ];
+export function meta({}: Route.MetaArgs) {
+  return [{ title: "Posts" }];
 }
 
-export async function clientLoader({ params }: Route.ClientLoaderArgs) {
-  const [posts, user] = await Promise.all([
-    getPostsByUser(params.userId),
-    getUser(params.userId),
-  ]);
+export default function UserPosts(props: Route.ComponentProps) {
+  const {
+    data: user,
+    isPending: isUserPending,
+    error: userError,
+  } = useQuery({
+    queryKey: ["user", props.params.userId],
+    queryFn: () => getUser(props.params.userId),
+  });
 
-  return { posts, user };
-}
+  const {
+    data: posts,
+    isPending: isPostsPending,
+    error: postsError,
+  } = useQuery({
+    queryKey: ["posts", props.params.userId],
+    queryFn: () => getPostsByUser(props.params.userId),
+  });
 
-export default function UserPosts({ loaderData }: Route.ComponentProps) {
-  const { posts, user } = loaderData;
+  if (isUserPending || isPostsPending) return <p>Loading...</p>;
+  if (userError || postsError) return <p>Error loading posts.</p>;
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-4">

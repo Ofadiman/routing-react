@@ -39,3 +39,7 @@ I’m manually testing how the page behaves on a slow internet connection. If I 
 ---
 
 I installed the `ky` library, which I want to use to create an HTTP client that I will use to communicate with the JSONPlaceholder API. The HTTP client should be located in `@src/api/jsonplaceholder.ts`.
+
+---
+
+I installed React Query and I’d like to refactor the code so that instead of `clientLoader` it uses `useQuery`.
