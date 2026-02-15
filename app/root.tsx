@@ -43,15 +43,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return (
-    <div style={{ display: "flex", flexFlow: "column", gap: 20 }}>
-      <nav style={{ display: "flex", gap: 20 }}>
-        <NavLink to={href("/")}>Home</NavLink>
-        <NavLink to={href("/counter")}>Counter</NavLink>
-      </nav>
-      <Outlet />
-    </div>
-  );
+  return <Outlet />;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
