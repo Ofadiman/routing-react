@@ -1,3 +1,4 @@
+import { href, useNavigate } from "react-router";
 import type { Route } from "./+types/index";
 
 export function meta({}: Route.MetaArgs) {
@@ -24,12 +25,31 @@ export default function Home({
   params,
   matches,
 }: Route.ComponentProps) {
+  const navigate = useNavigate();
+
+  const counterPageHref = href("/counter");
+
   return (
-    <div>
-      <p>Loader Data: {JSON.stringify(loaderData)}</p>
-      <p>Action Data: {JSON.stringify(actionData)}</p>
-      <p>Route Parameters: {JSON.stringify(params)}</p>
-      <p>Matched Routes: {JSON.stringify(matches)}</p>
+    <div className="flex flex-col gap-4">
+      <div>
+        <p>Loader Data: {JSON.stringify(loaderData)}</p>
+        <p>Action Data: {JSON.stringify(actionData)}</p>
+        <p>Route Parameters: {JSON.stringify(params)}</p>
+        <p>Matched Routes: {JSON.stringify(matches)}</p>
+      </div>
+
+      <hr />
+
+      <div>
+        <button
+          className="cursor-pointer rounded-md border border-gray-300 bg-white px-4 py-2 transition-colors duration-150 focus:ring-2 focus:ring-gray-400 focus:ring-offset-1 focus:outline-none active:bg-gray-200"
+          onClick={() => {
+            navigate(counterPageHref);
+          }}
+        >
+          {`Navigate to ${counterPageHref}`}
+        </button>
+      </div>
     </div>
   );
 }
