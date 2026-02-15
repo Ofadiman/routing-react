@@ -43,3 +43,7 @@ I installed the `ky` library, which I want to use to create an HTTP client that 
 ---
 
 I installed React Query and I’d like to refactor the code so that instead of `clientLoader` it uses `useQuery`.
+
+---
+
+Create a dedicated `<Spinner />` component that renders a real, simple spinner, and use it everywhere in the application where asynchronous data is being loaded.

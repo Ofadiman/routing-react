@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getPostsByUser, getUser } from "../api/jsonplaceholder";
+import { Spinner } from "../components/Spinner";
 import type { Route } from "./+types/user-posts";
 
 export function meta({}: Route.MetaArgs) {
@@ -25,7 +26,7 @@ export default function UserPosts(props: Route.ComponentProps) {
     queryFn: () => getPostsByUser(props.params.userId),
   });
 
-  if (isUserPending || isPostsPending) return <p>Loading...</p>;
+  if (isUserPending || isPostsPending) return <Spinner />;
   if (userError || postsError) return <p>Error loading posts.</p>;
 
   return (

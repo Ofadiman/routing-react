@@ -7,6 +7,7 @@ import {
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import { Spinner } from "./components/Spinner";
 import "./root.css";
 
 import type { Route } from "./+types/root";
@@ -45,7 +46,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export function HydrateFallback() {
-  return <p>Loading...</p>;
+  return <Spinner />;
 }
 
 export default function App() {

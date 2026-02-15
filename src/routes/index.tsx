@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { href, Link } from "react-router";
 import { getUsers } from "../api/jsonplaceholder";
+import { Spinner } from "../components/Spinner";
 import type { Route } from "./+types/index";
 
 export function meta({}: Route.MetaArgs) {
@@ -23,7 +24,7 @@ export default function Home() {
     queryFn: getUsers,
   });
 
-  if (isPending) return <p>Loading...</p>;
+  if (isPending) return <Spinner />;
   if (error) return <p>Error loading users.</p>;
 
   return (
