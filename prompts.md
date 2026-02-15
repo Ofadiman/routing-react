@@ -19,3 +19,7 @@ At the very beginning of `AGENTS.md`, I’d like to add a note that after finish
 ---
 
 Read the entire source code written so far and make sure it aligns with the practices declared in `AGENTS.md`.
+
+---
+
+I’d like to extend the `AGENTS.md` documentation with a note that any user-visible string that is concatenated in JSX must be built using template literals. For example, this is an incorrect concatenation: `{user.address.street}, {user.address.suite}, {user.address.city}{" "}{user.address.zipcode}`, and it should instead look like this: `{`${user.address.street}, ${user.address.suite}, ${user.address.city} ${user.address.zipcode}`}`.

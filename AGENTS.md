@@ -37,6 +37,18 @@ Never use HTML escape characters (e.g., `&apos;`, `&quot;`, `&amp;`) in JSX. Use
 <h1>{userName}&apos;s Posts</h1>
 ```
 
+## JSX String Concatenation
+
+Any user-visible string that is concatenated in JSX must be built using template literals rather than mixing JSX expressions with literal text.
+
+```tsx
+// Correct
+<p>{`${user.address.street}, ${user.address.suite}, ${user.address.city} ${user.address.zipcode}`}</p>
+
+// Incorrect — do not concatenate via separate JSX expressions
+<p>{user.address.street}, {user.address.suite}, {user.address.city}{" "}{user.address.zipcode}</p>
+```
+
 ## API Data
 
 Do not simplify or reduce data returned from API responses. Always return the entire object from the loader rather than extracting individual fields, since the full data may be needed later.
