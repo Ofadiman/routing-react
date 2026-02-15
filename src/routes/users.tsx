@@ -17,7 +17,7 @@ export async function clientLoader(_clientLoaderArgs: Route.ClientLoaderArgs) {
   return { users };
 }
 
-interface User {
+type User = {
   id: number;
   name: string;
   username: string;
@@ -33,7 +33,7 @@ interface User {
   company: {
     name: string;
   };
-}
+};
 
 export default function Users({ loaderData }: Route.ComponentProps) {
   const { users } = loaderData;
@@ -55,8 +55,8 @@ export default function Users({ loaderData }: Route.ComponentProps) {
               <p>{user.phone}</p>
               <p>{user.website}</p>
               <p>
-                {user.address.street}, {user.address.suite},{" "}
-                {user.address.city} {user.address.zipcode}
+                {user.address.street}, {user.address.suite}, {user.address.city}{" "}
+                {user.address.zipcode}
               </p>
               <p className="italic">{user.company.name}</p>
             </div>

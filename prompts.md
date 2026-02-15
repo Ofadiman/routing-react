@@ -15,3 +15,7 @@ I’d like to refactor the scripts: rename `format:check` to `prettier:check`, `
 ---
 
 At the very beginning of `AGENTS.md`, I’d like to add a note that after finishing work the agent should run `npm run prettier:fix` to ensure the code is properly formatted and `npm run typescript:check` to ensure the TypeScript typing is correct.
+
+---
+
+Read the entire source code written so far and make sure it aligns with the practices declared in `AGENTS.md`.
