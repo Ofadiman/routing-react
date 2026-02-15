@@ -27,12 +27,27 @@ export const Counter = (props: CounterProps) => {
   };
 
   return (
-    <div>
+    <div className="flex flex-col gap-4">
       <span>{COUNTER_LABELS.COUNT(count)}</span>
-      <div>
-        <button onClick={increment}>{COUNTER_LABELS.INCREMENT()}</button>
-        <button onClick={decrement}>{COUNTER_LABELS.DECREMENT()}</button>
-        <button onClick={reset}>{COUNTER_LABELS.RESET()}</button>
+      <div className="flex gap-2">
+        <button
+          className="px-4 py-2 rounded-md border border-gray-300 cursor-pointer bg-white active:bg-gray-200 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-1"
+          onClick={increment}
+        >
+          {COUNTER_LABELS.INCREMENT()}
+        </button>
+        <button
+          className="px-4 py-2 rounded-md border border-gray-300 cursor-pointer bg-white active:bg-gray-200 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-1"
+          onClick={decrement}
+        >
+          {COUNTER_LABELS.DECREMENT()}
+        </button>
+        <button
+          className="px-4 py-2 rounded-md border border-gray-300 cursor-pointer bg-white active:bg-gray-200 transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-1"
+          onClick={reset}
+        >
+          {COUNTER_LABELS.RESET()}
+        </button>
       </div>
     </div>
   );

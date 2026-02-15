@@ -1,13 +1,12 @@
 import {
-  href,
   isRouteErrorResponse,
   Links,
   Meta,
-  NavLink,
   Outlet,
   Scripts,
   ScrollRestoration,
 } from "react-router";
+import "./root.css";
 
 import type { Route } from "./+types/root";
 
