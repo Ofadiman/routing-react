@@ -185,3 +185,7 @@ I run the image that was deployed on CI locally with `docker container run -p 30
 ---
 
 Your solution makes no sense because you removed the spinner, which is necessary on the page to provide a proper UX for users on slower networks. Why does this issue occur only in Cypress E2E tests, but I don’t see it in the Chrome console when I open the page locally?
+
+---
+
+I’d like to create a `README.md` for this project. I created this project to test how React Router works and how to build a Docker image, push it to Docker Hub, and run E2E tests against it. In the README, I want to include information about why this project was created and sections describing which features are available.
