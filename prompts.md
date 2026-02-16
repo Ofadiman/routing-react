@@ -71,3 +71,7 @@ The implementation in the `UserDetails` component is now correct. When rendering
 ---
 
 Add automated tests for the `Spinner` component. Add the `data-test-id="spinner"` attribute to the component, and in the Cypress test, add an assertion that this test id is present in the DOM after rendering the component.
+
+---
+
+Extract the logic responsible for rendering a user post from `src/routes/user-posts.tsx` into a `Post` component.
