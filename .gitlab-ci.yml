@@ -21,7 +21,7 @@ install:
   image: node:24.13.1-bookworm@sha256:00e9195ebd49985a6da8921f419978d85dfe354589755192dc090425ce4da2f7
   stage: prepare
   script:
-    - npm clean-install --cache .npm --prefer-offline
+    - npm clean-install --cache .npm --prefer-offline --loglevel verbose
 
 prettier:
   extends:
@@ -30,7 +30,7 @@ prettier:
   stage: prerelease
   allow_failure: true
   script:
-    - npm clean-install --cache .npm --prefer-offline
+    - npm clean-install --cache .npm --prefer-offline --loglevel verbose
     - npm run prettier:check
 
 typescript:
@@ -40,7 +40,7 @@ typescript:
   stage: prerelease
   allow_failure: true
   script:
-    - npm clean-install --cache .npm --prefer-offline
+    - npm clean-install --cache .npm --prefer-offline --loglevel verbose
     - npm run typescript:check
 
 cypress component:
@@ -50,7 +50,7 @@ cypress component:
   stage: prerelease
   allow_failure: true
   script:
-    - npm clean-install --cache .npm --prefer-offline
+    - npm clean-install --cache .npm --prefer-offline --loglevel verbose
     - npm run cypress:component
 
 build:
