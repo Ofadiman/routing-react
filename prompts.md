@@ -91,3 +91,97 @@ All tests failed. Add commands to `package.json` that allow running Cypress comp
 ---
 
 I’d like to add running E2E tests to my CI/CD configuration. I want to add a new stage called `postrelease`, in which I will run the Docker container built in the `build` stage and expose the application on port 3000. Then I will run the E2E tests against that environment. How can I do that?
+
+---
+
+All tests on CI failed with the following error messages:
+
+Running: navigation.cy.ts (1 of 1)
+Navigation 1) renders 10 users on the home page 2) navigates to a user's posts and renders 10 posts 3) navigates back to the home page using the Home button
+0 passing (2s)
+3 failing
+
+1.  Navigation
+    renders 10 users on the home page:
+    Error: The following error originated from your application code, not from Cypress.
+    > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    > When Cypress detects uncaught errors originating from your application it will automatically fail the current test.
+    > This behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.
+    > https://on.cypress.io/uncaught-exception-from-application
+          at Lt (http://app:3000/assets/entry.client-BQjZXx3o.js:8:31372)
+          at Yv (http://app:3000/assets/entry.client-BQjZXx3o.js:8:82345)
+          at vy (http://app:3000/assets/entry.client-BQjZXx3o.js:8:116440)
+          at kd (http://app:3000/assets/entry.client-BQjZXx3o.js:8:116413)
+          at $d (http://app:3000/assets/entry.client-BQjZXx3o.js:8:116273)
+          at uy (http://app:3000/assets/entry.client-BQjZXx3o.js:8:111837)
+          at Ey (http://app:3000/assets/entry.client-BQjZXx3o.js:8:123844)
+          at MessagePort.Ya (http://app:3000/assets/entry.client-BQjZXx3o.js:1:1924)
+2.  Navigation
+    navigates to a user's posts and renders 10 posts:
+    Error: The following error originated from your application code, not from Cypress.
+    > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    > When Cypress detects uncaught errors originating from your application it will automatically fail the current test.
+    > This behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.
+    > https://on.cypress.io/uncaught-exception-from-application
+          at Lt (http://app:3000/assets/entry.client-BQjZXx3o.js:8:31372)
+          at Yv (http://app:3000/assets/entry.client-BQjZXx3o.js:8:82345)
+          at vy (http://app:3000/assets/entry.client-BQjZXx3o.js:8:116440)
+          at kd (http://app:3000/assets/entry.client-BQjZXx3o.js:8:116413)
+          at $d (http://app:3000/assets/entry.client-BQjZXx3o.js:8:116273)
+          at uy (http://app:3000/assets/entry.client-BQjZXx3o.js:8:111837)
+          at Ey (http://app:3000/assets/entry.client-BQjZXx3o.js:8:123844)
+          at MessagePort.Ya (http://app:3000/assets/entry.client-BQjZXx3o.js:1:1924)
+3.  Navigation
+    navigates back to the home page using the Home button:
+    Error: The following error originated from your application code, not from Cypress.
+    > Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.
+    > When Cypress detects uncaught errors originating from your application it will automatically fail the current test.
+    > This behavior is configurable, and you can choose to turn this off by listening to the `uncaught:exception` event.
+    > https://on.cypress.io/uncaught-exception-from-application
+          at Lt (http://app:3000/assets/entry.client-BQjZXx3o.js:8:31372)
+          at Yv (http://app:3000/assets/entry.client-BQjZXx3o.js:8:82345)
+          at vy (http://app:3000/assets/entry.client-BQjZXx3o.js:8:116440)
+          at kd (http://app:3000/assets/entry.client-BQjZXx3o.js:8:116413)
+          at $d (http://app:3000/assets/entry.client-BQjZXx3o.js:8:116273)
+          at uy (http://app:3000/assets/entry.client-BQjZXx3o.js:8:111837)
+          at Ey (http://app:3000/assets/entry.client-BQjZXx3o.js:8:123844)
+          at MessagePort.Ya (http://app:3000/assets/entry.client-BQjZXx3o.js:1:1924)
+    (Results)
+    ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+    │ Tests: 3 │
+    │ Passing: 0 │
+    │ Failing: 3 │
+    │ Pending: 0 │
+    │ Skipped: 0 │
+    │ Screenshots: 3 │
+    │ Video: false │
+    │ Duration: 1 second │
+    │ Spec Ran: navigation.cy.ts │
+    └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    (Screenshots)
+
+- /builds/Ofadiman/routing-react/cypress/screenshots/navigation.cy.ts/Navigation - (1280x720)
+  - renders 10 users on the home page (failed).png
+- /builds/Ofadiman/routing-react/cypress/screenshots/navigation.cy.ts/Navigation - (1280x720)
+  - navigates to a user's posts and renders 10 posts (failed).png
+- # /builds/Ofadiman/routing-react/cypress/screenshots/navigation.cy.ts/Navigation - (1280x720) - navigates back to the home page using the Home button (failed).png
+  (Run Finished)
+  Spec Tests Passing Failing Pending Skipped  
+   ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✖ navigation.cy.ts 00:01 3 - 3 - - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+  ✖ 1 of 1 failed (100%) 00:01 3 - 3 - -
+
+---
+
+Debug faster with full visibility.
+Record to Cypress Cloud and get instant access to full test details and replays.
+Inspect the DOM, network events, and console logs exactly as they ran in CI.
+
+> > https://on.cypress.io/cloud-get-started
+
+I run the image that was deployed on CI locally with `docker container run -p 3000:3000 --rm ofadiman/routing-react:46d4071cf0d26c141e46052a385cf5a238a7d4ee` and I manually verified that everything works.
+
+---
+
+Your solution makes no sense because you removed the spinner, which is necessary on the page to provide a proper UX for users on slower networks. Why does this issue occur only in Cypress E2E tests, but I don’t see it in the Chrome console when I open the page locally?
