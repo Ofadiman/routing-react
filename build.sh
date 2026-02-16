@@ -3,7 +3,7 @@
 set -euo pipefail
 IFS=$'\n\t'
 
-tag="$(jq --raw-output .name package.json):$(git rev-parse main)"
+tag="$(jq --raw-output .name package.json):$(git rev-parse HEAD)"
 
 docker image build -t "${tag}" .
 

@@ -19,18 +19,6 @@ install:
   script:
     - npm clean-install --cache .npm --prefer-offline
 
-build:
-  extends:
-    - .cache-npm-modules
-  image: node:24.13.1-bookworm@sha256:00e9195ebd49985a6da8921f419978d85dfe354589755192dc090425ce4da2f7
-  stage: prerelease
-  script:
-    - npm clean-install --cache .npm --prefer-offline
-    - npm run build
-  artifacts:
-    paths:
-      - "dist/"
-
 format:
   extends:
     - .cache-npm-modules
@@ -60,3 +48,12 @@ test:
   script:
     - npm clean-install --cache .npm --prefer-offline
     - npm run test
+
+build:
+  image: docker:29.2.1-dind@sha256:8bcbad4b45f0bff9d3e809d85a7ac589390f0be8acbc526850c998c35c1243fd
+  stage: release
+  before_script:
+    - docker login --username $DOCKERHUB_USERNAME --password $DOCKERHUB_PERSONAL_ACCESS_TOKEN
+  script:
+    - docker image build -t "$(jq --raw-output .name package.json):$(git rev-parse HEAD)" .
+    - docker image push "$(jq --raw-output .name package.json):$(git rev-parse HEAD)"
