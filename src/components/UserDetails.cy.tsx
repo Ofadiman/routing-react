@@ -1,8 +1,6 @@
-import type { User } from "../api/jsonplaceholder";
-import { UserDetails } from "./UserDetails";
+import { UserDetails, type UserDetailsProps } from "./UserDetails";
 
-const user: User = {
-  id: 1,
+const user: UserDetailsProps = {
   name: "Leanne Graham",
   username: "Bret",
   email: "Sincere@april.biz",
@@ -21,7 +19,17 @@ const user: User = {
 
 describe("UserDetails", () => {
   beforeEach(() => {
-    cy.mount(<UserDetails user={user} />);
+    cy.mount(
+      <UserDetails
+        name={user.name}
+        username={user.username}
+        email={user.email}
+        phone={user.phone}
+        website={user.website}
+        address={user.address}
+        company={user.company}
+      />,
+    );
   });
 
   it("renders the user name", () => {

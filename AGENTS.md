@@ -49,6 +49,46 @@ Any user-visible string that is concatenated in JSX must be built using template
 <p>{user.address.street}, {user.address.suite}, {user.address.city}{" "}{user.address.zipcode}</p>
 ```
 
+## Component Types
+
+Components in the `components/` folder must not import types from the API layer. Each component must define its own types for the props it needs. This ensures components remain decoupled from the API layer and can be reused or tested independently.
+
+```typescript
+// Correct — component defines and exports its own prop types
+export type UserDetailsProps = {
+  name: string;
+  username: string;
+};
+
+export function UserDetails(props: UserDetailsProps) {
+  return <h2>{props.name}</h2>;
+}
+
+// Incorrect — component imports a type from the API layer
+import type { User } from "../api/jsonplaceholder";
+
+type UserDetailsProps = {
+  user: User;
+};
+
+export function UserDetails({ user }: UserDetailsProps) {
+  return <h2>{user.name}</h2>;
+}
+```
+
+When rendering a component, always pass props explicitly rather than using the spread operator on a data object. Spreading may forward additional, unnecessary props as the data object grows over time.
+
+```tsx
+// Correct — props are passed explicitly
+<UserDetails
+  name={user.name}
+  username={user.username}
+/>
+
+// Incorrect — spread may pass unnecessary props
+<UserDetails {...user} />
+```
+
 ## Cypress Component Tests
 
 Cypress component tests should be co-located with the source code they test. Place the test file next to the component file using the `.cy.tsx` extension.

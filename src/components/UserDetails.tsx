@@ -1,23 +1,34 @@
-import type { User } from "../api/jsonplaceholder";
-
-type UserDetailsProps = {
-  user: User;
+export type UserDetailsProps = {
+  name: string;
+  username: string;
+  email: string;
+  phone: string;
+  website: string;
+  address: {
+    street: string;
+    suite: string;
+    city: string;
+    zipcode: string;
+  };
+  company: {
+    name: string;
+  };
 };
 
-export function UserDetails({ user }: UserDetailsProps) {
+export function UserDetails(props: UserDetailsProps) {
   return (
-    <>
-      <h2 className="text-lg font-semibold">{user.name}</h2>
-      <p className="text-sm text-gray-500">{`@${user.username}`}</p>
+    <div>
+      <h2 className="text-lg font-semibold">{props.name}</h2>
+      <p className="text-sm text-gray-500">{`@${props.username}`}</p>
       <div className="mt-3 flex flex-col gap-1 text-sm text-gray-700">
-        <p>{user.email}</p>
-        <p>{user.phone}</p>
-        <p>{user.website}</p>
+        <p>{props.email}</p>
+        <p>{props.phone}</p>
+        <p>{props.website}</p>
         <p>
-          {`${user.address.street}, ${user.address.suite}, ${user.address.city} ${user.address.zipcode}`}
+          {`${props.address.street}, ${props.address.suite}, ${props.address.city} ${props.address.zipcode}`}
         </p>
-        <p className="italic">{user.company.name}</p>
+        <p className="italic">{props.company.name}</p>
       </div>
-    </>
+    </div>
   );
 }

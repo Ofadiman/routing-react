@@ -55,3 +55,15 @@ Extract the logic responsible for rendering user details into a `UserDetails` co
 ---
 
 Add a note to `AGENTS.md` that Cypress component tests should be located as close to the source code as possible. For example, if the component is `src/components/UserDetails.tsx`, the tests should be in `src/components/UserDetails.cy.tsx`.
+
+---
+
+You implemented the types incorrectly in the `UserDetails` component. This component uses a type defined in the API layer, which violates separation of concerns. Components in the `components/` folder must define their own types they need to function. Add a note about this to `AGENTS.md`.
+
+---
+
+The type in the `UserDetails` component should be exported and used in the automated tests for this component. The `UserDetailsProps` type defines unnecessary nesting of the `user` object, which doesn’t make sense in the context of the component. The `UserDetails` component has no wrapping element, so rendering it elsewhere breaks the layout.
+
+---
+
+The implementation in the `UserDetails` component is now correct. When rendering the component, always pass props explicitly rather than using the spread operator on the `user` object, because that may cause additional, unnecessary props to be passed in the future. After updating the component usage, also update `AGENTS.md` so it contains the corrected examples in the **Component Types** section.
