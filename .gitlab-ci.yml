@@ -6,6 +6,7 @@ stages:
   - prepare
   - prerelease
   - release
+  - postrelease
 
 .cache-npm-modules:
   cache:
@@ -63,5 +64,24 @@ build:
   before_script:
     - echo $DOCKER_HUB_PERSONAL_ACCESS_TOKEN | docker login --username $DOCKER_HUB_USERNAME --password-stdin
   script:
-    - docker image build -t "$DOCKER_HUB_USERNAME/$DOCKER_HUB_REPOSITORY:$(git rev-parse HEAD)" .
-    - docker image push "$DOCKER_HUB_USERNAME/$DOCKER_HUB_REPOSITORY:$(git rev-parse HEAD)"
+    - docker image build -t "$DOCKER_HUB_USERNAME/$DOCKER_HUB_REPOSITORY:$CI_COMMIT_SHA" .
+    - docker image push "$DOCKER_HUB_USERNAME/$DOCKER_HUB_REPOSITORY:$CI_COMMIT_SHA"
+
+cypress e2e:
+  extends:
+    - .cache-npm-modules
+  image: cypress/browsers:24.13.1@sha256:0c72792513dac043a13f5a2082c5d5346443255f8d98a0d6f0aa92fdca0583e6
+  services:
+    - name: "$DOCKER_HUB_USERNAME/$DOCKER_HUB_REPOSITORY:$CI_COMMIT_SHA"
+      alias: app
+  stage: postrelease
+  variables:
+    CYPRESS_BASE_URL: "http://app:3000"
+  script:
+    - npm clean-install --cache .npm --prefer-offline --loglevel verbose
+    - |
+      for i in $(seq 1 30); do
+        curl -s http://app:3000 > /dev/null && break
+        sleep 1
+      done
+    - npm run cypress:e2e

@@ -87,3 +87,7 @@ I’d like to add Cypress E2E tests to the project. Locally, I’m running the e
 ---
 
 All tests failed. Add commands to `package.json` that allow running Cypress component tests and E2E tests in watch mode using the Electron browser.
+
+---
+
+I’d like to add running E2E tests to my CI/CD configuration. I want to add a new stage called `postrelease`, in which I will run the Docker container built in the `build` stage and expose the application on port 3000. Then I will run the E2E tests against that environment. How can I do that?
