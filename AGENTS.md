@@ -49,6 +49,19 @@ Any user-visible string that is concatenated in JSX must be built using template
 <p>{user.address.street}, {user.address.suite}, {user.address.city}{" "}{user.address.zipcode}</p>
 ```
 
+## Cypress Component Tests
+
+Cypress component tests should be co-located with the source code they test. Place the test file next to the component file using the `.cy.tsx` extension.
+
+```
+// Correct
+src/components/UserDetails.tsx
+src/components/UserDetails.cy.tsx
+
+// Incorrect
+cypress/component/UserDetails.cy.tsx
+```
+
 ## API Data
 
 Do not simplify or reduce data returned from API responses. Always return the entire object from the loader rather than extracting individual fields, since the full data may be needed later.

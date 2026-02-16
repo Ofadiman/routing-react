@@ -1,5 +1,5 @@
-import type { User } from "../../src/api/jsonplaceholder";
-import { UserDetails } from "../../src/components/UserDetails";
+import type { User } from "../api/jsonplaceholder";
+import { UserDetails } from "./UserDetails";
 
 const user: User = {
   id: 1,

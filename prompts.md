@@ -51,3 +51,7 @@ Create a dedicated `<Spinner />` component that renders a real, simple spinner, 
 ---
 
 Extract the logic responsible for rendering user details into a `UserDetails` component and write Cypress component tests for it. The component must be pure.
+
+---
+
+Add a note to `AGENTS.md` that Cypress component tests should be located as close to the source code as possible. For example, if the component is `src/components/UserDetails.tsx`, the tests should be in `src/components/UserDetails.cy.tsx`.
