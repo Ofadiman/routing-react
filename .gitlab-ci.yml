@@ -19,7 +19,7 @@ install:
   script:
     - npm clean-install --cache .npm --prefer-offline
 
-format:
+prettier:
   extends:
     - .cache-npm-modules
   image: node:24.13.1-bookworm@sha256:00e9195ebd49985a6da8921f419978d85dfe354589755192dc090425ce4da2f7
@@ -29,7 +29,7 @@ format:
     - npm clean-install --cache .npm --prefer-offline
     - npm run prettier:check
 
-types:
+typescript:
   extends:
     - .cache-npm-modules
   image: cypress/browsers:24.13.1@sha256:0c72792513dac043a13f5a2082c5d5346443255f8d98a0d6f0aa92fdca0583e6
@@ -39,7 +39,7 @@ types:
     - npm clean-install --cache .npm --prefer-offline
     - npm run typescript:check
 
-test:
+cypress component:
   extends:
     - .cache-npm-modules
   image: cypress/browsers:24.13.1@sha256:0c72792513dac043a13f5a2082c5d5346443255f8d98a0d6f0aa92fdca0583e6
@@ -47,7 +47,7 @@ test:
   allow_failure: true
   script:
     - npm clean-install --cache .npm --prefer-offline
-    - npm run test
+    - npm run cypress:component
 
 build:
   image: docker:29.2.1-dind@sha256:8bcbad4b45f0bff9d3e809d85a7ac589390f0be8acbc526850c998c35c1243fd

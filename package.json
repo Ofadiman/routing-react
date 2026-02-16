@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "build": "react-router build",
+    "cypress:component": "cypress run --component",
     "dev": "react-router dev",
     "prettier:check": "prettier . --check",
     "prettier:fix": "prettier . --write",
     "start": "serve build/client --single",
-    "test": "cypress run --component",
     "typescript:check": "react-router typegen && tsc"
   },
   "dependencies": {
