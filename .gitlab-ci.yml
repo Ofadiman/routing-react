@@ -55,5 +55,5 @@ build:
   before_script:
     - docker login --username $DOCKERHUB_USERNAME --password $DOCKERHUB_PERSONAL_ACCESS_TOKEN
   script:
-    - docker image build -t "$(jq --raw-output .name package.json):$(git rev-parse HEAD)" .
-    - docker image push "$(jq --raw-output .name package.json):$(git rev-parse HEAD)"
+    - docker image build -t "$DOCKERHUB_USERNAME/$(jq --raw-output .name package.json):$(git rev-parse HEAD)" .
+    - docker image push "$DOCKERHUB_USERNAME/$(jq --raw-output .name package.json):$(git rev-parse HEAD)"
