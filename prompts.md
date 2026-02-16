@@ -67,3 +67,7 @@ The type in the `UserDetails` component should be exported and used in the autom
 ---
 
 The implementation in the `UserDetails` component is now correct. When rendering the component, always pass props explicitly rather than using the spread operator on the `user` object, because that may cause additional, unnecessary props to be passed in the future. After updating the component usage, also update `AGENTS.md` so it contains the corrected examples in the **Component Types** section.
+
+---
+
+Add automated tests for the `Spinner` component. Add the `data-test-id="spinner"` attribute to the component, and in the Cypress test, add an assertion that this test id is present in the DOM after rendering the component.
