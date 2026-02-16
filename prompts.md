@@ -75,3 +75,7 @@ Add automated tests for the `Spinner` component. Add the `data-test-id="spinner"
 ---
 
 Extract the logic responsible for rendering a user post from `src/routes/user-posts.tsx` into a `Post` component.
+
+---
+
+I’d like to add a note to `AGENTS.md` about generating mocked data. The agent should generate real sentences in English rather than using lorem ipsum, because lorem ipsum is hard for humans to understand when tests fail. The generated sentences can be fun facts about animals, planet Earth, or sports.

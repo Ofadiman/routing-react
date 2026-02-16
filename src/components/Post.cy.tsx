@@ -1,9 +1,8 @@
 import { Post, type PostProps } from "./Post";
 
 const post: PostProps = {
-  title:
-    "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
-  body: "quia et suscipit suscipit recusandae consequuntur expedita",
+  title: "Octopuses have three hearts and blue blood",
+  body: "Two of their hearts pump blood to the gills, while the third pumps it to the rest of the body.",
 };
 
 describe("Post", () => {

@@ -102,6 +102,24 @@ src/components/UserDetails.cy.tsx
 cypress/component/UserDetails.cy.tsx
 ```
 
+## Mocked Data in Tests
+
+When generating mocked data for tests, always use real, readable English sentences. Do not use lorem ipsum or other placeholder text. Readable mock data makes it much easier for humans to understand test failures. The generated sentences can be fun facts about animals, planet Earth, or sports.
+
+```typescript
+// Correct — real English sentences
+const post: PostProps = {
+  title: "Octopuses have three hearts and blue blood",
+  body: "Two of their hearts pump blood to the gills, while the third pumps it to the rest of the body.",
+};
+
+// Incorrect — lorem ipsum placeholder text
+const post: PostProps = {
+  title: "Lorem ipsum dolor sit amet",
+  body: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.",
+};
+```
+
 ## API Data
 
 Do not simplify or reduce data returned from API responses. Always return the entire object from the loader rather than extracting individual fields, since the full data may be needed later.
