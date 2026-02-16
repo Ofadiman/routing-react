@@ -79,3 +79,11 @@ Extract the logic responsible for rendering a user post from `src/routes/user-po
 ---
 
 I’d like to add a note to `AGENTS.md` about generating mocked data. The agent should generate real sentences in English rather than using lorem ipsum, because lorem ipsum is hard for humans to understand when tests fail. The generated sentences can be fun facts about animals, planet Earth, or sports.
+
+---
+
+I’d like to add Cypress E2E tests to the project. Locally, I’m running the environment on `localhost:5173`, and I want to run the tests against that page first. In the tests, I want to verify visiting the home page where 10 users should be rendered, then navigating to the posts of a selected user and verifying that 10 posts are rendered as well. Finally, I want to test navigation back to the home page using the "Home" button.
+
+---
+
+All tests failed. Add commands to `package.json` that allow running Cypress component tests and E2E tests in watch mode using the Electron browser.

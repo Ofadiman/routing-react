@@ -6,6 +6,9 @@
   "scripts": {
     "build": "react-router build",
     "cypress:component": "cypress run --component",
+    "cypress:component:watch": "cypress open --component --browser electron",
+    "cypress:e2e": "cypress run --e2e",
+    "cypress:e2e:watch": "cypress open --e2e --browser electron",
     "dev": "react-router dev",
     "prettier:check": "prettier . --check",
     "prettier:fix": "prettier . --write",
