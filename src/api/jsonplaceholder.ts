@@ -4,7 +4,7 @@ const client = ky.create({
   prefixUrl: "https://jsonplaceholder.typicode.com",
 });
 
-type User = {
+export type User = {
   id: number;
   name: string;
   username: string;

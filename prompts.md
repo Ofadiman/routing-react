@@ -47,3 +47,7 @@ I installed React Query and I’d like to refactor the code so that instead of `
 ---
 
 Create a dedicated `<Spinner />` component that renders a real, simple spinner, and use it everywhere in the application where asynchronous data is being loaded.
+
+---
+
+Extract the logic responsible for rendering user details into a `UserDetails` component and write Cypress component tests for it. The component must be pure.
